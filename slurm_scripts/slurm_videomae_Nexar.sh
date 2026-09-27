@@ -57,4 +57,4 @@ srun torchrun \
         --pref-loss-type "margin_ranking" \
         --seed 42 \
         --use_augmentations \
-        --output-dir ./outputs_CAP/pre_act_videmoae
+        --output-dir ./outputs_Nexar/pre_act_videmoae

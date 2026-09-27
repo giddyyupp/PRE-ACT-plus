@@ -344,9 +344,9 @@ Pretrained checkpoints are provided to make evaluation possible without retraini
 If you find this work useful, please cite:
 
 ```bibtex
-@article{YOUR_BIBTEX_KEY,
-  title   = {YOUR PAPER TITLE},
-  author  = {YOUR AUTHORS},
+@article{preactplus2026hicsonmez,
+  title   = {PRE-ACT+: Progressive Risk Estimation for Reliable Accident Anticipation},
+  author  = {Samet Hicsonmez, Eray Cakar, Nermin Samet, Fatma Guney},
   journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year    = {2026}
 }

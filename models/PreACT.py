@@ -567,10 +567,10 @@ class VideoMAEAnticipation_v4(nn.Module):
         # frames: [B, T, C, H, W]
         out = self.backbone(pixel_values=frames)
         feats = out.last_hidden_state[:, 0]
-        # risk_logit = self.risk_head(feats).squeeze(-1)
+        risk_logit = self.risk_head(feats).squeeze(-1)
         progress_logit = self.prog_head(feats).squeeze(-1)
-        # preference_logit = self.pref_head(feats).squeeze(-1)
-        return {"risk_logit": None, "progress_logit": progress_logit, "preference_logit": None}
+        preference_logit = self.pref_head(feats).squeeze(-1)
+        return {"risk_logit": risk_logit, "progress_logit": progress_logit, "preference_logit": preference_logit}
 
 
 class RiskPropHead(nn.Module):

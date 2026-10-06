@@ -508,7 +508,7 @@ def metric_calculate(preds, labels, abnormal_start_inds, accident_inds, fpr_max=
 def build_inputs_from_dense_clip_file(
     clip_outputs,
     anno_dict,
-    score_key="score",
+    score_key="risk_score",
     snippet_len=5,
     base_fps=10,
     match_neg_pos_numbers=False,
@@ -705,39 +705,7 @@ def build_inputs_from_dense_clip_file(
         fill_negs = dropped_neg - dropped_pos
         if fill_negs > 0:
             preds_n = [pred for pred, label in zip(preds_no_pad, labels) if not label and len(pred) >= 10]
-            # random.shuffle(preds_n)    
             preds_n = sorted(preds_n, key=len, reverse=True)
-            # n = len(preds_n)  
-            # seq_step = max(1, n // fill_negs)
-
-            # if random_indices is None:
-            #     random_indices = rng.permutation(n)
-            #     print(random_indices)
-
-            # for pred in preds_n[::1]:
-            #     if fill_negs <= 0:
-            #         break
-
-            #     # preds.append(pred[-10:-5])
-            #     # labels.append(False)
-            #     # abnormal_start_inds.append(0)
-            #     # accident_inds.append(0)
-            #     # abnormal_start_inds_no_pad.append(0)
-            #     # accident_inds_no_pad.append(0)
-
-            #     # fill_negs -= 1
-
-            #     # if fill_negs <= 0:
-            #     #     break
-
-            #     preds.append(pred[0:5])
-            #     labels.append(False)
-            #     abnormal_start_inds.append(0)
-            #     accident_inds.append(0)
-            #     abnormal_start_inds_no_pad.append(0)
-            #     accident_inds_no_pad.append(0)
-
-            #     fill_negs -= 1
 
             while True:
                 if len(preds_n) == 0:
@@ -848,7 +816,7 @@ def evaluate_predictions(
 if __name__ == "__main__":
 
     subset = 'cap'  # or 'dada', 'cap'
-    scoring_key = "risk_score" # risk_score or score
+    scoring_key = "risk_score" # risk_score
     match_neg_pos_numbers = False
     snippet_len = 5
 

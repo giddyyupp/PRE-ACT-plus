@@ -231,8 +231,8 @@ def overlay_on_frame(
     lines = [
         f"Frame: {frame_idx_1b}/{total_frames}",
         f"Time: {t_sec:.2f} s   FPS: {fps}",
-        f"score:      {score:.3f}",
-        # f"risk_score: {risk_score:.3f}",
+        # f"score:      {score:.3f}",
+        f"risk_score: {risk_score:.3f}",
         # f"fused:      {fused_score:.3f}",
         f"t_ai: {t_ai}   t_co: {t_co}" + (f"   t_ae: {t_ae}" if t_ae is not None else ""),
     ]

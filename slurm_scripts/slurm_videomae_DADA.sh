@@ -29,7 +29,7 @@ srun torchrun \
     --nproc_per_node=4 \
     train_autoencoder_anticipation_ddp.py \
     --num-workers 8 \
-        --batch-size 32 \
+        --batch-size 8 \
         --root ../../data/MM_AU \
         --subset DADA \
         --backbone-type videomae \

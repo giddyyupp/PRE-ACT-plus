@@ -1,13 +1,13 @@
-# PRE-ACT: Progressive Risk Estimation for Accident Anticipation
+# PRE-ACT+: Anticipating Accidents with Continuous Risk Supervision
 
 <p align="center">
   <a href="PAPER_URL"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="Paper"></a>
-  <a href="https://huggingface.co/samethi/PRE-ACT"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Models-yellow" alt="Hugging Face Models"></a>
+  <a href="https://huggingface.co/samethi/PRE-ACT-plus"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Models-yellow" alt="Hugging Face Models"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-blue" alt="Citation"></a>
 </p>
 
 <p align="center">
-  <b>Official implementation of PRE-ACT for video-based accident anticipation.</b>
+  <b>Official implementation of PRE-ACT+ for video-based accident anticipation.</b>
 </p>
 
 <!-- Optional teaser / method figure -->
@@ -17,19 +17,8 @@
 
 ## Abstract
 
-Accident anticipation aims to recognize anomalous driving cues before a crash while avoiding false alarms during normal driving. Existing approaches typically
-formulate this task as binary classification, focusing on whether an accident will occur rather than when it will occur. We propose PRE-ACT, a framework that instead learns accident risk directly as a continuously evolving signal, without relying on binary accident-classification supervision. By explicitly enforcing distance-to-accident awareness, our method progressively raises risk while suppressing
-premature alarms, leading to significant improvements over current methods on the MM-AU subsets, Nexar, and DAD. We further introduce a Separation Score
-to evaluate the global behavior of predicted risk curves beyond local temporal windows. Code and visualizations are available.
+Accident anticipation aims to recognize early signs of an impending crash while avoiding false alarms during normal driving. Most existing approaches use binary supervision, which does not explicitly capture how risk evolves as an accident approaches. Building on our prior model PRE-ACT, we propose \ours, which directly predicts continuous accident risk without auxiliary classification or preference-ranking objectives. We supervise the model with a continuous target that increases with temporal proximity to the collision. Experiments on the CAP and DADA subsets of MM-AU, Nexar, and DAD demonstrate improved anticipation performance over PRE-ACT and other baselines. We further show that pretraining on the large-scale CAP dataset improves downstream performance after fine-tuning on target datasets. To assess behavior throughout each sequence, we complement our previously introduced Separation Score with measures of pre-anomaly score variability and Temporal Ordering Accuracy (TOA), which quantifies how consistently predictions remain non-decreasing after anomaly onset. Together, these measures assess premature risk activation, score variability, and temporal ordering beyond conventional anticipation metrics. 
 
-
-## Highlights
-
-- **Progressive risk supervision** for accident anticipation instead of fixed binary temporal labels.
-- Supports multiple video backbones, including **VideoMAE, X3D, V-JEPA 2, DINOv2, X-CLIP, Cosmos-Embed, and VaViM**.
-- Training and evaluation on publicly available accident anticipation benchmarks.
-- Code for **training, sliding-window inference, and official evaluation metrics**.
-- Pretrained checkpoints are released on **Hugging Face**.
 
 ## Results
 
@@ -61,8 +50,8 @@ to evaluate the global behavior of predicted risk curves beyond local temporal w
 | DSTA       |                            0.473 |                            0.328 |                            0.221 |                            0.135 |              0.228 |              0.695 |
 | GSC        |                            0.514 |                            0.350 |                            0.238 |                            0.139 |              0.242 |              0.703 |
 | TOP        |                            0.790 |                            0.567 |                            0.288 |                            0.140 |              0.332 |              0.885 |
-| RiskProp † |                            0.779 |                            0.551 |                            0.293 |                        **0.163** |              0.336 |              0.810 |
-| **Ours**   |                        **0.828** |                        **0.707** |                        **0.358** |                            0.129 |          **0.398** |          **1.040** |
+| RiskProp † |                            0.779 |                            0.551 |                            0.293 |                        0.163 |              0.336 |              0.712 |
+| **Ours**   |                        **0.902** |                        **0.786** |                        **0.444** |                            **0.224** |          **0.485** |          **1.125** |
 
 ---
 
@@ -77,7 +66,8 @@ to evaluate the global behavior of predicted risk curves beyond local temporal w
 | CAP      |                 – |                 – |                 – |     0.793 |     0.817 |              0.315 |              0.801 |         – |
 | CRASH    |                 – |                 – |                 – |     0.846 |     0.832 |              0.393 |              0.857 |         – |
 | RiskProp |                 – |                 – |                 – |     0.870 |     0.869 |              0.472 |              0.958 |         – |
-| **Ours** |         **0.948** |         **0.932** |         **0.874** | **0.918** | **0.908** |          **0.620** |          **1.325** | **0.656** |
+| PRE-ACT |              0.919 |             0.911 |             0.854 |     0.895 |     0.895 |              0.510 |              1.285 |       **0.665** |
+| **Ours** |         **0.948** |         **0.932** |         **0.874** | **0.918** | **0.908** |          **0.620** |          **1.325** | 0.656 |
 
 ---
 
@@ -88,9 +78,10 @@ to evaluate the global behavior of predicted risk curves beyond local temporal w
 | Method   |       mAP |  mTTA |      mAUC | mAUC<sup>0.1</sup> | mTTA<sup>0.1</sup> |
 | :------- | --------: | ----: | --------: | -----------------: | -----------------: |
 | AdaLEA   |     0.532 | 3.430 |         – |                  – |                  – |
-| CCAF-Net |     0.718 | 4.150 |         – |                  – |                  – |
+| CCAF-Net |     0.718 | **4.150** |     – |                  – |                  – |
 | MASTTA   |     0.702 | 3.960 |         – |                  – |                  – |
 | TAP      |     0.727 | 3.980 |         – |                  – |                  – |
+| PRE-ACT  |     0.741 | 4.120 |     0.812 |              0.423 |               -    |
 | **Ours** | **0.773** | 4.100 | **0.819** |          **0.481** |          **1.809** |
 
 
@@ -98,15 +89,35 @@ to evaluate the global behavior of predicted risk curves beyond local temporal w
 ## Ablations
 
 
+### CAP Pretraining
+
+
+
+**Table: Effect of CAP pretraining.** We compare initialization of the model weights using VideoMAE (❌) and CAP pretrained (✅) before training the model on each target dataset. CAP pretraining significantly boosts the performance on every dataset.
+
+| Dataset | Pre. |  AUC<sub>0.0s</sub><sup>0.1</sup> | AUC<sub>0.5s</sub><sup>0.1</sup> | AUC<sub>1.0s</sub><sup>0.1</sup> | AUC<sub>1.5s</sub><sup>0.1</sup> | mAUC<sup>0.1</sup> | mTTA<sup>0.1</sup> |         s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DADA  | ❌ | 0.902 | 0.786 | 0.444 | **0.224** | 0.485 | 1.125 | 0.763 |
+| DADA  | ✅ | **0.912** | **0.819** | **0.505** | 0.206 | **0.510** | **1.162** | **0.823** |
+| Nexar | ❌ | N/A | 0.711 | 0.551 | 0.438 | 0.567 | 1.247 | 0.631 |
+| Nexar | ✅ | N/A | **0.727** | **0.650** | **0.484** | **0.620** | **1.325** | **0.656** |
+| DAD   | ❌ | 0.705 | 0.697 | 0.444 | **0.302** | 0.481 | 1.809 | N/A |
+| DAD   | ✅ | **0.740** | **0.724** | **0.522** | 0.301 | **0.516** | **1.818** | N/A |
+
+
+
 ### Continuous Risk Supervision vs. Binary Targets
 
+
+
+**Table: Comparison of continuous risk supervision and binary targets.** Continuous risk supervision consistently outperforms binary supervision across all four datasets
 
 | Dataset | Prog. | BCE | AUC<sub>0.0s</sub><sup>0.1</sup> | AUC<sub>0.5s</sub><sup>0.1</sup> | AUC<sub>1.0s</sub><sup>0.1</sup> | AUC<sub>1.5s</sub><sup>0.1</sup> | mAUC<sup>0.1</sup> | mTTA<sup>0.1</sup> |         s |
 | :------ | :---: | :-: | -------------------------------: | -------------------------------: | -------------------------------: | -------------------------------: | -----------------: | -----------------: | --------: |
 | CAP     |   ✓   |  ✗  |                        **0.899** |                        **0.803** |                        **0.500** |                        **0.198** |          **0.501** |          **1.164** | **0.733** |
-| CAP     |   ✗   |  ✓  |                            0.848 |                            0.737 |                            0.439 |                            0.194 |              0.456 |              1.115 |     0.720 |
-| DADA    |   ✓   |  ✗  |                        **0.828** |                        **0.707** |                        **0.358** |                            0.129 |          **0.398** |          **1.040** |     0.715 |
-| DADA    |   ✗   |  ✓  |                            0.773 |                            0.581 |                            0.284 |                        **0.132** |              0.332 |              0.898 | **0.717** |
+| CAP     |   ✗   |  ✓  |                            0.848 |                            0.737 |                            0.439 |                            0.194 |              0.456 |              1.115 |     0.709 |
+| DADA    |   ✓   |  ✗  |                        **0.902** |                        **0.786** |                        **0.444** |                            **0.224** |          **0.485** |          **1.125** |    **0.763** |
+| DADA    |   ✗   |  ✓  |                            0.850 |                            0.720 |                            0.369 |                        0.176 |              0.417 |              0.945 | **0.717** |
 | Nexar   |   ✓   |  ✗  |                              N/A |                        **0.711** |                            0.551 |                        **0.438** |          **0.567** |          **1.247** | **0.631** |
 | Nexar   |   ✗   |  ✓  |                              N/A |                            0.683 |                        **0.576** |                            0.399 |              0.553 |              1.234 |     0.621 |
 | DAD     |   ✓   |  ✗  |                        **0.705** |                        **0.697** |                        **0.444** |                        **0.302** |          **0.481** |              1.809 |       N/A |
@@ -121,16 +132,16 @@ Pretrained checkpoints are available on [Hugging Face](https://huggingface.co/sa
 
 | Training dataset | Backbone | Checkpoint |
 |:--|:--|:--|
-| CAP | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT/resolve/main/CAP/model.pt?download=true) |
-| DADA-2000 | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT/resolve/main/DADA/model.pt?download=true) |
-| Nexar | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT/resolve/main/Nexar/model.pt?download=true) |
-| DAD | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT/resolve/main/DAD/model.pt?download=true) |
+| CAP | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT-plus/resolve/main/CAP/model.pt?download=true) |
+| DADA-2000 | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT-plus/resolve/main/DADA/model.pt?download=true) |
+| Nexar | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT-plus/resolve/main/Nexar/model.pt?download=true) |
+| DAD | VideoMAE-L | [Download](https://huggingface.co/samethi/PRE-ACT-plus/resolve/main/DAD/model.pt?download=true) |
 
 
 ## Installation
 
 ```bash
-git clone https://github.com/giddyyupp/PRE-ACT
+git clone https://github.com/giddyyupp/PRE-ACT-plus
 cd pre_act
 
 conda create -n preact python=3.11
@@ -224,7 +235,7 @@ https://aliensunmin.github.io/project/dashcam/
 
 ## Training
 
-The repository contains scripts for training PRE-ACT as well as several backbone baselines.
+The repository contains scripts for training PRE-ACT as well as other backbones.
 
 Example: training PRE-ACT on CAP with VideoMAE-L using 4 GPUs in a Slurm environment:
 
@@ -307,11 +318,6 @@ The codebase includes support for several visual/video encoders:
 |:--|:--|
 | VideoMAE | Video Transformer |
 | X3D | Efficient 3D CNN |
-| V-JEPA 2 | Self-supervised Video Transformer |
-| DINOv2 + temporal head | Image encoder + temporal modeling |
-| X-CLIP | Video-language model |
-| Cosmos-Embed | Video representation model |
-| VaViM | Autoregressive video model |
 
 ## Repository Structure
 
@@ -345,8 +351,8 @@ If you find this work useful, please cite:
 
 ```bibtex
 @article{preactplus2026hicsonmez,
-  title   = {PRE-ACT+: Progressive Risk Estimation for Reliable Accident Anticipation},
-  author  = {Samet Hicsonmez, Eray Cakar, Nermin Samet, Fatma Guney},
+  title   = {PRE-ACT+: Anticipating Accidents with Continuous Risk Supervision},
+  author  = {Samet Hicsonmez, Eray Çakar, Nermin Samet, Fatma Güney},
   journal = {arXiv preprint arXiv:XXXX.XXXXX},
   year    = {2026}
 }

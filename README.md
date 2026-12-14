@@ -128,7 +128,7 @@ Accident anticipation aims to recognize early signs of an impending crash while 
 
 ## Pretrained Models
 
-Pretrained checkpoints are available on [Hugging Face](https://huggingface.co/samethi/PRE-ACT).
+Pretrained checkpoints are available on [Hugging Face](https://huggingface.co/samethi/PRE-ACT-plus).
 
 | Training dataset | Backbone | Checkpoint |
 |:--|:--|:--|
@@ -330,6 +330,7 @@ accident_anticipation/
 ├── losses/               # Loss functions
 ├── models/               # PRE-ACT and backbone definitions
 ├── slurm_scripts/        # Optional training / inference scripts
+├── visualization/        # Some vis helpers
 ├── test_autoencoder_anticipation_ddp.py
 ├── train_autoencoder_anticipation_ddp.py
 ├── prepare_data.py
@@ -337,7 +338,6 @@ accident_anticipation/
 └── README.md
 ```
 
-Adjust the tree above to exactly match the final public repository before release.
 
 ## Reproducing the Results
 

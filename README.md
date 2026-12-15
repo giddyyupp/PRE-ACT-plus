@@ -1,7 +1,7 @@
 # PRE-ACT+: Anticipating Accidents with Continuous Risk Supervision
 
 <p align="center">
-  <a href="[PAPER_URL](https://arxiv.org/abs/2612.22654)"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.22654"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="Paper"></a>
   <a href="https://huggingface.co/samethi/PRE-ACT-plus"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Models-yellow" alt="Hugging Face Models"></a>
   <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-blue" alt="Citation"></a>
 </p>
